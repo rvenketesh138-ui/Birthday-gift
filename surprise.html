@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Choti Machli ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+}
+
+.container{
+max-width:850px;
+padding:20px;
+z-index:10;
+}
+
+.page{
+display:none;
+animation:fade 1s ease;
+}
+
+.active{
+display:block;
+}
+
+h1{
+font-size:3rem;
+margin-bottom:15px;
+text-shadow:0 0 20px rgba(255,255,255,.7);
+}
+
+h2{
+font-size:2rem;
+margin-bottom:15px;
+}
+
+p{
+font-size:1.2rem;
+line-height:1.8;
+}
+
+button{
+margin-top:25px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:white;
+color:#ff4f81;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 8s linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+#typewriter{
+border-right:3px solid white;
+display:inline;
+}
+
+.glow{
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px white;
+}
+to{
+text-shadow:0 0 25px white;
+}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h1 class="glow">🎂 Happy Birthday</h1>
+<h2>My Choti Machli 🐟❤️</h2>
+
+<p>
+Today is all about celebrating the most beautiful girl in my world. ✨
+</p>
+
+<button onclick="nextPage(2)">
+Open Your Surprise 💌
+</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h2>💖 A Letter For You 💖</h2>
+
+<p id="typewriter"></p>
+
+<button onclick="nextPage(3)">
+Continue ❤️
+</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h2>🎁 Secret Gift 🎁</h2>
+
+<p>
+If I could give you one thing in life,
+I would give you the ability to see yourself through my eyes.
+
+Then you would realize how special,
+beautiful and precious you truly are. ❤️
+</p>
+
+<button onclick="nextPage(4)">
+One Last Surprise ✨
+</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<h1>👑 Happy Birthday Princess 👑</h1>
+
+<p>
+Thank you for being my favourite person,
+my comfort place,
+my happiness,
+and my biggest blessing. ❤️
+
+<br><br>
+
+No matter how many birthdays come and go,
+you will always have a special place in my heart. 💖
+
+<br><br>
+
+✨ I Love You Forever Choti Machli 🐟❤️ ✨
+</p>
+
+<button onclick="finalSurprise()">
+Celebrate 🎉
+</button>
+</div>
+
+</div>
+
+<!-- SONG -->
+<audio id="music" loop>
+<source src="Tujhko Jo Paaya (PenduJatt.Com.Se).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const letter = `Dear Choti Machli ❤️
+
+Pata nahi tum meri zindagi me kab itni important ban gayi...
+
+Ab har khushi tumse judi lagti hai,
+har smile ka reason tum lagti ho.
+
+Tum meri favourite notification ho,
+meri comfort place ho,
+aur meri sabse beautiful habit ho. ✨
+
+Aaj tumhara special day hai,
+aur main bas itna kehna chahta hoon...
+
+Thank You For Being You. ❤️`;
+
+let i=0;
+
+function typeWriter(){
+const txt=letter;
+if(i<txt.length){
+document.getElementById("typewriter").innerHTML += txt.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+function nextPage(num){
+
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById("page"+num).classList.add("active");
+
+document.getElementById("music").play();
+
+if(num===2 && i===0){
+typeWriter();
+}
+}
+
+function finalSurprise(){
+
+for(let i=0;i<150;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+}
+
+alert("🎂 Happy Birthday Choti Machli ❤️🐟\n\nTujhko Jo Paaya... Toh Jeena Aaya ❤️");
+}
+
+</script>
+
+<script>
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const pieces=[];
+
+for(let i=0;i<250;i++){
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+2,
+d:Math.random()*250,
+color:`hsl(${Math.random()*360},100%,50%)`,
+tilt:Math.random()*10-10
+});
+}
+
+let angle=0;
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach(p=>{
+
+ctx.beginPath();
+ctx.lineWidth=p.r;
+ctx.strokeStyle=p.color;
+
+ctx.moveTo(p.x+p.tilt,p.y);
+ctx.lineTo(p.x,p.y+p.tilt+10);
+
+ctx.stroke();
+});
+
+update();
+}
+
+function update(){
+
+angle+=0.01;
+
+pieces.forEach(p=>{
+
+p.y+=(Math.cos(angle+p.d)+3+p.r/2)/2;
+p.x+=Math.sin(angle);
+
+if(p.y>canvas.height){
+p.y=-20;
+p.x=Math.random()*canvas.width;
+}
+});
+}
+
+setInterval(draw,20);
+
+window.addEventListener("resize",()=>{
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>
